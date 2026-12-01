@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What each one draws · distillLab</title>
+<meta name="description" content="The image a teacher and its distilled student each produce when optimising an input to raise one class score, from the same random start.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="generated">
+<div class="progress" id="progress"></div>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html">distill<span>Lab</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html">Overview</a>
+    <a href="per-class.html">Per class</a>
+    <a href="divergence.html">Divergence</a>
+    <a href="generated.html" class="active" aria-current="page">Generated</a>
+    <a href="looked.html">Where they look</a>
+  </nav>
+  <div class="tools"><button id="themebtn" type="button" aria-label="Switch between light and dark">Theme</button></div>
+</div></header>
+
+<main class="wide">
+  <p class="kicker">Page three · generated</p>
+  <h1>What each one <i>draws</i>.</h1>
+  <p class="lede">Take a random noise image and push it uphill on one class score. After a few
+    hundred steps the picture is whatever that network treats as evidence for the class. Both
+    models here start from the same noise, take the same 260 Adam steps at the same rate, and get
+    the same smoothing penalty, so any difference belongs to the network, not the search.</p>
+  <p class="lede">The grid below labels every picture twice over: the row names the class being
+    pushed, the column names the model that drew it. That way a single cell can be read on its
+    own, without counting positions in a six-panel sheet.</p>
+
+  <p class="spec" id="meta" style="font:11px/1.6 var(--mono);color:var(--muted);margin:18px 0 0">loading a measured run…</p>
+
+  <div class="tabs" id="switch" role="tablist" aria-label="Teacher"></div>
+
+  <div id="gen"></div>
+  <p class="readout" id="readout"></p>
+
+  <p class="note"><b>This is not a picture of what the model sees.</b> It is the input that
+    maximises one score, so it favours whatever pattern drives that unit hardest. The teacher is
+    pushing one of its 1,000 ImageNet logits; the student is pushing one of its ten CIFAR classes.
+    That mismatch is real and part of what the two pictures show.</p>
+
+  <p class="backlink"><a href="divergence.html">← Divergence</a> · <a href="looked.html">Next: where each one looks →</a></p>
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

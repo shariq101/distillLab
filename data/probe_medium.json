@@ -1,0 +1,266 @@
+{
+ "teacher_key": "medium",
+ "diverge": {
+  "rows": [
+   {
+    "i": 0,
+    "tile": "results/figures/tiles/medium_0000.png",
+    "true": "dog",
+    "teacher": "dog",
+    "student": "dog",
+    "teacher_conf": 0.6135531663894653,
+    "student_conf": 0.989221453666687,
+    "tv": 0.3756682574748993
+   },
+   {
+    "i": 166,
+    "tile": "results/figures/tiles/medium_0166.png",
+    "true": "airplane",
+    "teacher": "airplane",
+    "student": "airplane",
+    "teacher_conf": 0.7614687085151672,
+    "student_conf": 0.9667233824729919,
+    "tv": 0.20525479316711426
+   },
+   {
+    "i": 332,
+    "tile": "results/figures/tiles/medium_0332.png",
+    "true": "airplane",
+    "teacher": "airplane",
+    "student": "airplane",
+    "teacher_conf": 0.47401437163352966,
+    "student_conf": 0.30680400133132935,
+    "tv": 0.30946752429008484
+   },
+   {
+    "i": 498,
+    "tile": "results/figures/tiles/medium_0498.png",
+    "true": "frog",
+    "teacher": "frog",
+    "student": "frog",
+    "teacher_conf": 0.9878361225128174,
+    "student_conf": 0.9999983310699463,
+    "tv": 0.012162170372903347
+   },
+   {
+    "i": 664,
+    "tile": "results/figures/tiles/medium_0664.png",
+    "true": "horse",
+    "teacher": "horse",
+    "student": "dog",
+    "teacher_conf": 0.5722957253456116,
+    "student_conf": 0.65078204870224,
+    "tv": 0.5207164287567139
+   },
+   {
+    "i": 830,
+    "tile": "results/figures/tiles/medium_0830.png",
+    "true": "truck",
+    "teacher": "truck",
+    "student": "horse",
+    "teacher_conf": 0.435312420129776,
+    "student_conf": 0.6148581504821777,
+    "tv": 0.7832580804824829
+   },
+   {
+    "i": 996,
+    "tile": "results/figures/tiles/medium_0996.png",
+    "true": "deer",
+    "teacher": "deer",
+    "student": "deer",
+    "teacher_conf": 0.9595130085945129,
+    "student_conf": 0.995762050151825,
+    "tv": 0.0362490639090538
+   },
+   {
+    "i": 1162,
+    "tile": "results/figures/tiles/medium_1162.png",
+    "true": "frog",
+    "teacher": "frog",
+    "student": "frog",
+    "teacher_conf": 0.9920788407325745,
+    "student_conf": 0.9987260699272156,
+    "tv": 0.006647276226431131
+   },
+   {
+    "i": 1328,
+    "tile": "results/figures/tiles/medium_1328.png",
+    "true": "truck",
+    "teacher": "truck",
+    "student": "truck",
+    "teacher_conf": 0.3063361346721649,
+    "student_conf": 0.7743262052536011,
+    "tv": 0.48268434405326843
+   },
+   {
+    "i": 1494,
+    "tile": "results/figures/tiles/medium_1494.png",
+    "true": "automobile",
+    "teacher": "automobile",
+    "student": "automobile",
+    "teacher_conf": 0.20721688866615295,
+    "student_conf": 0.6301282644271851,
+    "tv": 0.4983316957950592
+   },
+   {
+    "i": 1660,
+    "tile": "results/figures/tiles/medium_1660.png",
+    "true": "truck",
+    "teacher": "truck",
+    "student": "truck",
+    "teacher_conf": 0.5610937476158142,
+    "student_conf": 0.9939063191413879,
+    "tv": 0.43281251192092896
+   },
+   {
+    "i": 1826,
+    "tile": "results/figures/tiles/medium_1826.png",
+    "true": "cat",
+    "teacher": "cat",
+    "student": "dog",
+    "teacher_conf": 0.9253223538398743,
+    "student_conf": 0.5916059017181396,
+    "tv": 0.5747474431991577
+   }
+  ],
+  "mean_tv": 0.3531666324706748,
+  "worst": 5
+ },
+ "teacher": "ResNet-50",
+ "teacher_params": 25557032,
+ "student_params": 1175786,
+ "teacher_acc": 0.765999972820282,
+ "student_acc": 0.6635000109672546,
+ "agreement": 0.6430000066757202,
+ "per_class": [
+  {
+   "class": "airplane",
+   "n": 209,
+   "teacher": 0.7990430593490601,
+   "student": 0.7272727489471436,
+   "teacher_conf": 0.6503399610519409,
+   "student_conf": 0.8341010212898254
+  },
+  {
+   "class": "automobile",
+   "n": 216,
+   "teacher": 0.7962962985038757,
+   "student": 0.7037037014961243,
+   "teacher_conf": 0.516116201877594,
+   "student_conf": 0.8271983861923218
+  },
+  {
+   "class": "bird",
+   "n": 165,
+   "teacher": 0.6000000238418579,
+   "student": 0.4121212065219879,
+   "teacher_conf": 0.5207861065864563,
+   "student_conf": 0.7627455592155457
+  },
+  {
+   "class": "cat",
+   "n": 209,
+   "teacher": 0.7224880456924438,
+   "student": 0.5645933151245117,
+   "teacher_conf": 0.6405289173126221,
+   "student_conf": 0.7141980528831482
+  },
+  {
+   "class": "deer",
+   "n": 203,
+   "teacher": 0.7881773114204407,
+   "student": 0.6059113144874573,
+   "teacher_conf": 0.645151674747467,
+   "student_conf": 0.7659454941749573
+  },
+  {
+   "class": "dog",
+   "n": 218,
+   "teacher": 0.9036697149276733,
+   "student": 0.6559633016586304,
+   "teacher_conf": 0.5218725204467773,
+   "student_conf": 0.7385021448135376
+  },
+  {
+   "class": "frog",
+   "n": 196,
+   "teacher": 0.8775510191917419,
+   "student": 0.8112244606018066,
+   "teacher_conf": 0.7083868980407715,
+   "student_conf": 0.8708049058914185
+  },
+  {
+   "class": "horse",
+   "n": 192,
+   "teacher": 0.71875,
+   "student": 0.75,
+   "teacher_conf": 0.6998177170753479,
+   "student_conf": 0.8457232117652893
+  },
+  {
+   "class": "ship",
+   "n": 204,
+   "teacher": 0.6715686321258545,
+   "student": 0.656862735748291,
+   "teacher_conf": 0.5315349698066711,
+   "student_conf": 0.8011171221733093
+  },
+  {
+   "class": "truck",
+   "n": 188,
+   "teacher": 0.7393617033958435,
+   "student": 0.7127659320831299,
+   "teacher_conf": 0.4614502787590027,
+   "student_conf": 0.8166017532348633
+  }
+ ],
+ "generated": [
+  "figures/generated_medium.png",
+  [
+   "airplane",
+   "frog",
+   "truck"
+  ]
+ ],
+ "cams": [
+  "figures/cam_medium.png",
+  [
+   {
+    "true": "dog",
+    "teacher": "dog",
+    "student": "dog"
+   },
+   {
+    "true": "airplane",
+    "teacher": "horse",
+    "student": "ship"
+   },
+   {
+    "true": "frog",
+    "teacher": "frog",
+    "student": "frog"
+   },
+   {
+    "true": "automobile",
+    "teacher": "automobile",
+    "student": "automobile"
+   },
+   {
+    "true": "airplane",
+    "teacher": "airplane",
+    "student": "deer"
+   },
+   {
+    "true": "automobile",
+    "teacher": "automobile",
+    "student": "automobile"
+   }
+  ]
+ ],
+ "test_images": 2000,
+ "epochs": 6,
+ "up": 224,
+ "device": "cuda",
+ "seconds": 241.3,
+ "built": "2026-12-01"
+}

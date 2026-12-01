@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the answers diverge · distillLab</title>
+<meta name="description" content="Twelve held-out images with the teacher's answer and the student's, and the total variation between their ten-class distributions.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="divergence">
+<div class="progress" id="progress"></div>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html">distill<span>Lab</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html">Overview</a>
+    <a href="per-class.html">Per class</a>
+    <a href="divergence.html" class="active" aria-current="page">Divergence</a>
+    <a href="generated.html">Generated</a>
+    <a href="looked.html">Where they look</a>
+  </nav>
+  <div class="tools"><button id="themebtn" type="button" aria-label="Switch between light and dark">Theme</button></div>
+</div></header>
+
+<main class="wide">
+  <p class="kicker">Page two · divergence</p>
+  <h1>Where the two <i>part company</i>.</h1>
+  <p class="lede">Twelve held-out images, evenly spaced through the test set. Both models see the
+    same picture. Each row records what each one answered, how sure it was, and the total
+    variation between the two ten-class distributions: half the sum of the absolute differences,
+    so 0 is identical and 1 is no overlap at all.</p>
+
+  <p class="spec" id="meta" style="font:11px/1.6 var(--mono);color:var(--muted);margin:18px 0 0">loading a measured run…</p>
+
+  <div class="tabs" id="switch" role="tablist" aria-label="Teacher"></div>
+
+  <div id="diverge"></div>
+  <p id="diverge-sum" class="readout"></p>
+
+  <p class="note"><b>Two models can agree on the answer and still differ.</b> A short bar with
+    both names the same means the teacher and student rank the classes almost identically. A
+    short bar with different names means neither was confident and they landed on different
+    guesses. The images are 32 px CIFAR records shown at the size they were fed in.</p>
+
+  <p class="backlink"><a href="per-class.html">← Per class</a> · <a href="generated.html">Next: what each one draws →</a></p>
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

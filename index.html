@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>distillLab · overview</title>
+<meta name="description" content="A 1.18 million parameter student distilled from ResNet-50 and from ViT-L/16, shown side by side with the teacher that trained it.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="index">
+<div class="progress" id="progress"></div>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html">distill<span>Lab</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html" class="active" aria-current="page">Overview</a>
+    <a href="per-class.html">Per class</a>
+    <a href="divergence.html">Divergence</a>
+    <a href="generated.html">Generated</a>
+    <a href="looked.html">Where they look</a>
+  </nav>
+  <div class="tools"><button id="themebtn" type="button" aria-label="Switch between light and dark">Theme</button></div>
+</div></header>
+
+<main class="wide">
+  <p class="kicker">Overview</p>
+  <h1>One student, <i>two teachers</i>.</h1>
+  <p class="lede">The same small network was distilled twice: once from ResNet-50, once from ViT-L/16.
+    Both runs use the same training images, the same schedule and the same student. Only the
+    teacher changes. The four pages after this one put the pair side by side on the same inputs.</p>
+
+  <div class="facts" id="facts">
+    <div class="fact"><b>2</b><span>teachers</span></div>
+    <div class="fact"><b>1.18 M</b><span>student parameters</span></div>
+    <div class="fact"><b>1.29 GFLOPs</b><span>per 224 px image</span></div>
+    <div class="fact"><b>2,000</b><span>held-out images</span></div>
+    <div class="fact"><b>10</b><span>classes</span></div>
+  </div>
+
+  <section class="band">
+    <h2>The two teachers</h2>
+    <p class="lede">Both are pretrained on ImageNet and keep their 1,000-way head. They are asked
+      about 224 px images from CIFAR-10, so the labels come from the CIFAR class, not from the
+      ImageNet answer.</p>
+    <div class="panels">
+      <div class="panel">
+        <h3>ResNet-50</h3>
+        <p class="spec" data-spec="medium">loading run file…</p>
+        <p>Fifty convolutional layers in four stages, 3, 4, 6 and 3 blocks, ending in global
+          average pooling and one linear layer. The cheapest of the two, and the one this student
+          gets closest to.</p>
+      </div>
+      <div class="panel">
+        <h3>ViT-L/16</h3>
+        <p class="spec" data-spec="big">loading run file…</p>
+        <p>An image split into 16 px patches, 24 transformer blocks over the patch sequence, then
+          the class token read out by a linear layer. Twelve times the parameters of ResNet-50.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>The student</h2>
+    <p class="lede">Four blocks of two 3×3 convolutions with stride 2, each followed by batch norm
+      and ReLU. Channels go 32, 64, 128, 256 and the picture halves at every block: 224, 112, 56,
+      28, 14. Then global average pooling and a single linear layer to ten classes.</p>
+    <p class="lede">It trains for 6 epochs on 20,000 images, with the teacher's softened
+      distribution at temperature 4 and weight 0.7 against the true labels.</p>
+
+    <table id="student-table">
+      <caption>Where the student's 1,175,786 parameters sit. Convolution and norm counts are exact
+        for the widths below.</caption>
+      <thead><tr><th>Part</th><th>Channels</th><th>Output</th><th>Conv</th><th>Norm</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Block 1</td><td class="num">3 → 32</td><td class="num">112²</td><td class="num">10,080</td><td class="num">128</td><td class="num">10,208</td></tr>
+        <tr><td>Block 2</td><td class="num">32 → 64</td><td class="num">56²</td><td class="num">55,296</td><td class="num">256</td><td class="num">55,552</td></tr>
+        <tr><td>Block 3</td><td class="num">64 → 128</td><td class="num">28²</td><td class="num">221,184</td><td class="num">512</td><td class="num">221,696</td></tr>
+        <tr><td>Block 4</td><td class="num">128 → 256</td><td class="num">14²</td><td class="num">884,736</td><td class="num">1,024</td><td class="num">885,760</td></tr>
+        <tr><td>Head</td><td class="num">256 → 10</td><td class="num">1</td><td class="num">2,570</td><td class="num">0</td><td class="num">2,570</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="band">
+    <h2>Architecture, drawn</h2>
+    <p class="lede">Box width follows the channel count on a log scale, so a wider box carries more
+      channels. The number on the right of each row is the feature map at that point. Stacked
+      plates are repeated blocks, and the dashed line is the identity path that the residual
+      stages add back.</p>
+
+    <div class="arch">
+      <p class="title">ResNet-50 · teacher</p>
+      <p class="sub" data-archsub="medium"></p>
+      <div id="arch-medium"></div>
+    </div>
+
+    <div class="arch">
+      <p class="title">ViT-L/16 · teacher</p>
+      <p class="sub" data-archsub="big"></p>
+      <div id="arch-big"></div>
+    </div>
+
+    <div class="arch">
+      <p class="title">Student · 1.18 M parameters</p>
+      <p class="sub">Four strided blocks. Each box holds one block's two convolutions, two batch
+        norms and two ReLUs.</p>
+      <div id="arch-student"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>The four pages</h2>
+    <p class="lede">Each page shows the same teacher and student side by side. A switch at the top
+      changes which teacher you are looking at; every page follows it.</p>
+    <ul class="contents">
+      <li><a href="per-class.html"><b>Per class</b><span>Accuracy on each of the ten classes, teacher down one column, student down the other, with each model's confidence underneath.</span></a></li>
+      <li><a href="divergence.html"><b>Divergence</b><span>Twelve held-out images with both answers and the distance between the two ten-class distributions.</span></a></li>
+      <li><a href="generated.html"><b>Generated</b><span>The image each network produces when asked to raise one class score, labelled by class and by model.</span></a></li>
+      <li><a href="looked.html"><b>Where they look</b><span>Heat maps over the same six test images, and what each model actually answered.</span></a></li>
+    </ul>
+  </section>
+
+  <p class="note"><b>What comes from where.</b> Parameter counts, FLOPs, latency and accuracy are
+    read from the two run files in <code>data/</code>. The block layout is the module definition
+    that produced those runs. The 224 px input is an upscale of 32 px CIFAR images, so the
+    teachers are working outside the resolution they were trained at; that is part of why the
+    student ends up well below its teacher.</p>
+
+  <p class="backlink"><a href="per-class.html">Start with per-class accuracy →</a></p>
+</main>
+
+<script>
+/* Architecture drawings. Rows run top to bottom; each row knows its channel
+   count, so the box width can follow it. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+
+  function mk(t, a) {
+    var n = document.createElementNS(NS, t);
+    for (var k in a) if (a.hasOwnProperty(k)) n.setAttribute(k, a[k]);
+    return n;
+  }
+  function text(x, y, s, cls, anchor) {
+    var t = mk("text", { x: x, y: y, class: cls || "", "text-anchor": anchor || "middle" });
+    t.textContent = s;
+    return t;
+  }
+
+  function draw(id, rows) {
+    var host = document.getElementById(id);
+    if (!host) return;
+
+    var W = 680, H = 18 + rows.length * 64 + 8;
+    var boxH = 40, cx = W / 2 + 22, maxCh = 1;
+    rows.forEach(function (r) { if (r.ch && r.ch > maxCh) maxCh = r.ch; });
+
+    function widthFor(r) {
+      if (r.kind === "io") return 130;
+      if (r.kind === "head") return 170;
+      if (!r.ch) return 200;
+      var f = Math.log2(r.ch) / Math.log2(maxCh);
+      return 130 + 290 * f;
+    }
+
+    var s = mk("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": id.replace("arch-", "architecture of ") });
+
+    rows.forEach(function (r, i) {
+      var y = 18 + i * 64;
+      var w = widthFor(r);
+      var x = cx - w / 2;
+      var repeat = r.n || 1;
+      var depth = repeat > 1 ? 6 : 0;
+
+      // stacked plates behind a repeated block
+      if (depth) {
+        for (var p = 3; p >= 1; p--) {
+          s.appendChild(mk("rect", {
+            x: x + p * depth * 0.62, y: y + p * depth * 0.62,
+            width: w, height: boxH, rx: 4, class: "plate"
+          }));
+        }
+      }
+
+      var tone = r.kind === "io" ? "bx-io" : r.kind === "head" ? "bx-gold"
+        : r.tone === "teal" ? "bx-teal" : r.tone === "ox" ? "bx-ox" : "bx";
+      s.appendChild(mk("rect", { x: x, y: y, width: w, height: boxH, rx: 4, class: tone }));
+
+      s.appendChild(text(cx, y + (r.spec ? 17 : 24), r.label));
+      if (r.spec) s.appendChild(text(cx, y + 31, r.spec, "sm"));
+      if (r.res) s.appendChild(text(W - 8, y + boxH / 2 + 4, r.res, "sm", "end"));
+
+      // residual skip around a repeated stage
+      if (depth) {
+        var lx = x - 10, top = y + 5, bot = y + boxH + depth * 0.62 + 1;
+        s.appendChild(mk("path", {
+          d: "M" + (x + 1) + " " + top + " L" + lx + " " + top + " L" + lx + " " + bot +
+             " L" + (x + 1) + " " + bot + " l6 -3 M" + (x + 1) + " " + bot + " l6 3",
+          class: "sk"
+        }));
+        s.appendChild(text(lx - 5, y + boxH / 2 + 3, "\u00d7" + repeat, "lbl", "end"));
+      }
+
+      // arrow to the next row
+      if (i < rows.length - 1) {
+        var ay = y + boxH + depth * 0.62 + 2, ay2 = y + 60;
+        s.appendChild(mk("path", {
+          d: "M" + cx + " " + ay + " L" + cx + " " + ay2 + " l-3 -5 M" + cx + " " + ay2 + " l3 -5",
+          class: "ar"
+        }));
+      }
+    });
+
+    host.appendChild(s);
+  }
+
+  draw("arch-medium", [
+    { kind: "io", label: "input", spec: "224 × 224 × 3" },
+    { kind: "layer", label: "conv 7×7, stride 2", spec: "64 filters · batch norm · ReLU", ch: 64, res: "112²", tone: "ox" },
+    { kind: "layer", label: "max pool 3×3, stride 2", spec: "64 channels", ch: 64, res: "56²", tone: "ox" },
+    { kind: "repeat", label: "residual stage 1", spec: "bottleneck block ×3 → 256 channels", ch: 256, res: "56²", n: 3 },
+    { kind: "repeat", label: "residual stage 2", spec: "bottleneck block ×4 → 512 channels", ch: 512, res: "28²", n: 4 },
+    { kind: "repeat", label: "residual stage 3", spec: "bottleneck block ×6 → 1,024 channels", ch: 1024, res: "14²", n: 6 },
+    { kind: "repeat", label: "residual stage 4", spec: "bottleneck block ×3 → 2,048 channels", ch: 2048, res: "7²", n: 3 },
+    { kind: "layer", label: "global average pool", spec: "2,048 → 2,048", ch: 2048, res: "1²" },
+    { kind: "head", label: "linear", spec: "1,000 classes" }
+  ]);
+
+  draw("arch-big", [
+    { kind: "io", label: "input", spec: "224 × 224 × 3" },
+    { kind: "layer", label: "split into patches", spec: "196 patches of 16 × 16 px", res: "196" },
+    { kind: "layer", label: "linear projection", spec: "d = 1,024 · position added · 1 class token", ch: 1024, res: "197" },
+    { kind: "repeat", label: "transformer encoder", spec: "layer norm → attention, 16 heads → layer norm → MLP 4,096", ch: 1024, res: "197", n: 24, tone: "ox" },
+    { kind: "layer", label: "layer norm", spec: "d = 1,024", ch: 1024, res: "197" },
+    { kind: "layer", label: "class token", spec: "take token 0", ch: 1024, res: "1" },
+    { kind: "head", label: "linear", spec: "1,000 classes" }
+  ]);
+
+  draw("arch-student", [
+    { kind: "io", label: "input", spec: "224 × 224 × 3" },
+    { kind: "layer", label: "block 1", spec: "conv 3×3 /2 → batch norm → ReLU → conv 3×3 → batch norm → ReLU", ch: 32, res: "112²", tone: "teal" },
+    { kind: "layer", label: "block 2", spec: "conv 3×3 /2 → batch norm → ReLU → conv 3×3 → batch norm → ReLU", ch: 64, res: "56²", tone: "teal" },
+    { kind: "layer", label: "block 3", spec: "conv 3×3 /2 → batch norm → ReLU → conv 3×3 → batch norm → ReLU", ch: 128, res: "28²", tone: "teal" },
+    { kind: "layer", label: "block 4", spec: "conv 3×3 /2 → batch norm → ReLU → conv 3×3 → batch norm → ReLU", ch: 256, res: "14²", tone: "teal" },
+    { kind: "layer", label: "global average pool", spec: "256 → 256", ch: 256, res: "1²" },
+    { kind: "head", label: "linear", spec: "10 classes" }
+  ]);
+
+  function millions(x, d) { return (x / 1e6).toFixed(d) + " M"; }
+  function gflops(x) { return (x / 1e9).toFixed(2) + " GFLOPs"; }
+
+  ["medium", "big"].forEach(function (k) {
+    /* Cost comes from the training run, accuracy from the probe pass that the
+       detail pages read, so the same number appears everywhere. */
+    Promise.all([
+      fetch("data/run_" + k + ".json").then(function (r) { return r.json(); }),
+      fetch("data/probe_" + k + ".json").then(function (r) { return r.json(); })
+    ]).then(function (both) {
+      var R = both[0], P = both[1];
+      var spec = document.querySelector('[data-spec="' + k + '"]');
+      if (spec) {
+        spec.textContent = millions(R.teacher_params, 1) + " · " + gflops(R.teacher_flops) +
+          " · " + R.teacher_latency_ms.toFixed(1) + " ms · " + (P.teacher_acc * 100).toFixed(1) + "% top-1 here";
+      }
+      var sub = document.querySelector('[data-archsub="' + k + '"]');
+      if (sub) {
+        sub.textContent = R.teacher_params.toLocaleString() + " parameters · " +
+          gflops(R.teacher_flops) + " per image · " + R.teacher_latency_ms.toFixed(1) + " ms";
+      }
+    }).catch(function () { /* the page still reads without the specs */ });
+  });
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

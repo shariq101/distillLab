@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Per class accuracy · distillLab</title>
+<meta name="description" content="Top-1 accuracy for a teacher and its distilled student on each of the ten CIFAR-10 classes, with the confidence each model puts behind the answer.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="per-class">
+<div class="progress" id="progress"></div>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html">distill<span>Lab</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html">Overview</a>
+    <a href="per-class.html" class="active" aria-current="page">Per class</a>
+    <a href="divergence.html">Divergence</a>
+    <a href="generated.html">Generated</a>
+    <a href="looked.html">Where they look</a>
+  </nav>
+  <div class="tools"><button id="themebtn" type="button" aria-label="Switch between light and dark">Theme</button></div>
+</div></header>
+
+<main class="wide">
+  <p class="kicker">Page one · per class</p>
+  <h1>Accuracy, <i>class by class</i>.</h1>
+  <p class="lede">A single accuracy number hides a lot. These are the ten CIFAR-10 classes, each
+    bar measured on the held-out images of that class. The small line under each bar is the
+    model's average confidence when it answers that class, which is how a model that is right for
+    the wrong reason shows itself.</p>
+
+  <p class="spec" id="meta" style="font:11px/1.6 var(--mono);color:var(--muted);margin:18px 0 0">loading a measured run…</p>
+
+  <div class="tabs" id="switch" role="tablist" aria-label="Teacher"></div>
+
+  <div class="pairgrid" id="pair"></div>
+  <p class="readout" id="readout"></p>
+
+  <table id="table"></table>
+
+  <p class="note"><b>Reading the gap.</b> Each column trains the same student architecture, so a
+    class where the student falls far behind is a class the teacher's distribution carried
+    something the student could not use. The counts differ by a few, because the run draws 2,000
+    of the 10,000 test images rather than a perfectly even slice.</p>
+
+  <p class="backlink"><a href="index.html">← Overview</a> · <a href="divergence.html">Next: where the answers diverge →</a></p>
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

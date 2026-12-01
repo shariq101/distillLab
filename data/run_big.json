@@ -1,0 +1,71 @@
+{
+ "teacher_key": "big",
+ "teacher_name": "ViT-L/16",
+ "teacher_params": 304326632,
+ "teacher_flops": 79633006592,
+ "teacher_latency_ms": 60.61808899994503,
+ "teacher_accuracy": 0.8385000228881836,
+ "teacher_accuracy_noise": 0.8345000147819519,
+ "teacher_accuracy_blur": 0.8364999890327454,
+ "teacher_accuracy_contrast": 0.8295000195503235,
+ "teacher_ece": 0.048247155733406544,
+ "teacher_seconds_eval": 19.7,
+ "teacher_seconds_cache": 198.6,
+ "student_params": 1175786,
+ "student_flops": 1293341696,
+ "student_latency_ms": 1.0954755000511796,
+ "train_images": 20000,
+ "test_images": 2000,
+ "epochs": 6,
+ "up": 224,
+ "temp": 4.0,
+ "alpha": 0.7,
+ "arms": {
+  "scratch": {
+   "accuracy": 0.699999988079071,
+   "agreement_with_teacher": 0.6355000138282776,
+   "ece": 0.02838700287975371,
+   "seconds_to_train": 204.9,
+   "accuracy_noise": 0.6725000143051147,
+   "accuracy_blur": 0.6995000243186951,
+   "accuracy_contrast": 0.4729999899864197
+  },
+  "kd": {
+   "accuracy": 0.656499981880188,
+   "agreement_with_teacher": 0.6445000171661377,
+   "ece": 0.2049292740994133,
+   "seconds_to_train": 206.1,
+   "accuracy_noise": 0.6340000033378601,
+   "accuracy_blur": 0.6535000205039978,
+   "accuracy_contrast": 0.42750000953674316,
+   "params": 1175786,
+   "flops": 1293341696,
+   "latency_ms": 1.0954755000511796
+  },
+  "soft": {
+   "accuracy": 0.6445000171661377,
+   "agreement_with_teacher": 0.6340000033378601,
+   "ece": 0.21950561545963865,
+   "seconds_to_train": 206.2,
+   "accuracy_noise": 0.6190000176429749,
+   "accuracy_blur": 0.6414999961853027,
+   "accuracy_contrast": 0.40400001406669617
+  }
+ },
+ "class_names": [
+  "airplane",
+  "automobile",
+  "bird",
+  "cat",
+  "deer",
+  "dog",
+  "frog",
+  "horse",
+  "ship",
+  "truck"
+ ],
+ "device": "cuda",
+ "torch": "2.11.0+cu130",
+ "wall_seconds": 917.7,
+ "built": "2026-11-30"
+}

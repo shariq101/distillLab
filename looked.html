@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where each one looks · distillLab</title>
+<meta name="description" content="Grad-CAM heat maps for a teacher and its distilled student on the same six held-out images, with the answer each model gave.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="looked">
+<div class="progress" id="progress"></div>
+
+<header class="topbar"><div class="inner">
+  <a class="brand" href="index.html">distill<span>Lab</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html">Overview</a>
+    <a href="per-class.html">Per class</a>
+    <a href="divergence.html">Divergence</a>
+    <a href="generated.html">Generated</a>
+    <a href="looked.html" class="active" aria-current="page">Where they look</a>
+  </nav>
+  <div class="tools"><button id="themebtn" type="button" aria-label="Switch between light and dark">Theme</button></div>
+</div></header>
+
+<main class="wide">
+  <p class="kicker">Page four · attention</p>
+  <h1>Where each one <i>looks</i>.</h1>
+  <p class="lede">Grad-CAM for the true class, on six held-out images. Bright regions are the ones
+    whose activation pushed that class score up. The student is a convolutional stack, so its maps
+    are smooth and blocky; the teacher's map comes from a transformer block, where the unit of
+    attention is a 16 px patch rather than a pixel neighbourhood.</p>
+  <p class="lede">Every row is one image and names its true class. Under each heat map is the
+    answer that model gave, ticked when it matches the true class, so a map that looks convincing
+    on a wrong label is labelled wrong rather than left to look right.</p>
+
+  <p class="spec" id="meta" style="font:11px/1.6 var(--mono);color:var(--muted);margin:18px 0 0">loading a measured run…</p>
+
+  <div class="tabs" id="switch" role="tablist" aria-label="Teacher"></div>
+
+  <div id="cam"></div>
+  <p class="readout" id="readout"></p>
+
+  <table id="table"></table>
+
+  <p class="note"><b>A heat map is not an explanation.</b> Grad-CAM weights the channels by the
+    gradient of one class score, which is a coarse summary of where the model was sensitive. It
+    says nothing about whether the reasoning is right. The answers in the table are there so a
+    confident map on a wrong label is visible.</p>
+
+  <p class="backlink"><a href="generated.html">← Generated</a> · <a href="index.html">Back to the overview</a></p>
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
